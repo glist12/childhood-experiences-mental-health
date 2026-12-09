@@ -615,8 +615,9 @@ insurance_map_data <- states_map |>
 ```
 
 ```{r}
-#| fig-width: 14
-#| fig-height: 12
+#| fig-width: 12
+#| fig-height: 10
+#| out-height: 1000px
 
 insurance_map <- ggplot(
   insurance_map_data,
@@ -634,7 +635,8 @@ insurance_map <- ggplot(
   )
 ) +
   geom_polygon(color = "white", linewidth = 0.3) +
-  facet_wrap(~ menbevcov_label, ncol = 2, labeller = label_wrap_gen(width = 30)) +  coord_quickmap() +
+  facet_wrap(~ menbevcov_label, ncol = 2, labeller = label_wrap_gen(width = 30)) +
+  coord_quickmap(expand = FALSE) +
   scale_fill_gradient(
     low = "#dbeafe",
     high = "#1e3a8a",
@@ -660,13 +662,11 @@ insurance_map <- ggplot(
 ggplotly(
   insurance_map,
   tooltip = "text",
-  height = 800
+  height = 1000
 ) |>
   layout(
     autosize = TRUE,
-    margin = list(l = 40, r = 40, t = 80, b = 20),
-    xaxis = list(showgrid = FALSE, showline = FALSE, zeroline = FALSE),
-    yaxis = list(showgrid = FALSE, showline = FALSE, zeroline = FALSE)
+    margin = list(l = 10, r = 10, t = 60, b = 10)
   )
 ```
 :::
