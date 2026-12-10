@@ -573,7 +573,7 @@ state_facilities_summary <- combined_coordinates_data |>
 ## Row {.flow}
 
 ::: {.card title="Insurance Coverage Responses by State" fill="false" padding="18px"}
-We create five maps, with each map representing one insurance response category. Each state is labeled with the percentage of children in our analytical sample who selected that response.
+We create five maps, with each map representing one insurance response category. The blue color scale represents the percentage of children in our analytical sample who selected that response. Hover over a state to view its response category, percentage, and respondent count.
 
 The maps allow us to identify geographic patterns in insurance responses that would be more difficult to recognize in a table. The map boundaries provided by `map_data("state")` represent the contiguous United States, so Alaska and Hawaii are not displayed.
 
@@ -615,10 +615,6 @@ insurance_map_data <- states_map |>
 ```
 
 ```{r}
-#| fig-width: 12
-#| fig-height: 10
-#| out-height: 1000px
-
 insurance_map <- ggplot(
   insurance_map_data,
   aes(
@@ -635,7 +631,14 @@ insurance_map <- ggplot(
   )
 ) +
   geom_polygon(color = "white", linewidth = 0.3) +
-  facet_wrap(~ menbevcov_label, ncol = 2, labeller = label_wrap_gen(width = 30)) +
+  facet_wrap(~ menbevcov_label, ncol = 2,
+             labeller = as_labeller(c(
+               "Always" = "Always",
+               "Usually" = "Usually",
+               "Sometimes" = "Sometimes",
+               "Never" = "Never",
+               "Does not use mental or behavioral health services" = "Does not use services"
+             ))) +
   coord_quickmap(expand = FALSE) +
   scale_fill_gradient(
     low = "#dbeafe",
@@ -662,12 +665,14 @@ insurance_map <- ggplot(
 ggplotly(
   insurance_map,
   tooltip = "text",
-  height = 1000
+  width = 1000,
+  height = 760
 ) |>
   layout(
-    autosize = TRUE,
-    margin = list(l = 10, r = 10, t = 60, b = 10)
-  )
+    autosize = FALSE,
+    margin = list(l = 15, r = 15, t = 65, b = 15)
+  ) |>
+  config(responsive = FALSE)
 ```
 :::
 
